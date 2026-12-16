@@ -1,0 +1,49 @@
+// Turns the tilt reading into which teapot picture to show.
+//   frame 0 = upright (0 deg) ... frame 7 = tilted 60 deg, about 8.6 deg per step
+//
+// Only one tilt direction tips the teapot. If it moves when you tilt the sensor
+// the wrong way, set POUR_ON_NEGATIVE to 1 (in teapot_top.v).
+//
+// 1 g = 64, so the reading is about 64 * sin(angle):
+//   frame:    0    1     2     3     4     5     6     7
+//   angle:    0   8.6  17.1  25.7  34.3  42.9  51.4  60.0
+//   reading:  0   9.5  18.9  27.7  36.0  43.6  50.0  55.4
+// The thresholds sit halfway between neighbouring readings.
+
+module tilt_to_frame (tilt, frame);
+    parameter POUR_ON_NEGATIVE = 0;
+
+    input [7:0] tilt;           // two's complement, bit 7 = 1 means negative
+    output reg [2:0] frame;
+
+    reg [7:0] amount;           // how far it is tilted in the pouring direction
+
+    always @(*) begin
+        amount = 8'd0;
+        if (POUR_ON_NEGATIVE == 0) begin
+            if (tilt[7] == 1'b0)
+                amount = tilt;
+        end
+        else begin
+            if (tilt[7] == 1'b1)
+                amount = ~tilt + 8'd1;      // flip a negative reading to positive
+        end
+
+        if (amount < 8'd5)
+            frame = 3'd0;
+        else if (amount < 8'd14)
+            frame = 3'd1;
+        else if (amount < 8'd23)
+            frame = 3'd2;
+        else if (amount < 8'd32)
+            frame = 3'd3;
+        else if (amount < 8'd40)
+            frame = 3'd4;
+        else if (amount < 8'd47)
+            frame = 3'd5;
+        else if (amount < 8'd53)
+            frame = 3'd6;
+        else
+            frame = 3'd7;
+    end
+endmodule
