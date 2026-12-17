@@ -4,3 +4,5 @@ Tilt a physical accelerometer and watch the teapot tilt on-screen! Pour the matc
 We made this using Verilog and Quartus Prime, with an ADXL_345 accelerometer and DE1-SoC FPGA board.
 
 See this link for a demo: https://youtube.com/shorts/oEugjeWnUcQ?feature=share
+
+We also made a PowerPoint presentation with more details about it, view here: https://utoronto-my.sharepoint.com/:p:/g/personal/jessicajq_li_mail_utoronto_ca/cQrbMaKte5jgT6uK1XP1bboFEgUDOOzdHqM4ODkNmMd8-ZH1Ww
